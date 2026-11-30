@@ -168,6 +168,59 @@
     0%, 100% { margin-top: 0px; }
     50% { margin-top: -3px; }
   }
+  .char-layer {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    pointer-events: none; will-change: transform;
+  }
+  .char-layer img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .char-boss {
+    -webkit-mask-image: radial-gradient(ellipse 9% 10.5% at 61% 27.5%, #000 55%, transparent 92%);
+    mask-image: radial-gradient(ellipse 9% 10.5% at 61% 27.5%, #000 55%, transparent 92%);
+    transform-origin: 61% 35%;
+    animation: charBobA 3.4s ease-in-out infinite;
+  }
+  .char-jo {
+    -webkit-mask-image: radial-gradient(ellipse 8.5% 10% at 30% 47%, #000 55%, transparent 92%);
+    mask-image: radial-gradient(ellipse 8.5% 10% at 30% 47%, #000 55%, transparent 92%);
+    transform-origin: 30% 53%;
+    animation: charBobB 2.9s ease-in-out infinite 0.3s;
+  }
+  .char-ko {
+    -webkit-mask-image: radial-gradient(ellipse 8% 9.5% at 50.5% 46%, #000 55%, transparent 92%);
+    mask-image: radial-gradient(ellipse 8% 9.5% at 50.5% 46%, #000 55%, transparent 92%);
+    transform-origin: 50.5% 52%;
+    animation: charBobA 3.1s ease-in-out infinite 0.8s;
+  }
+  .char-kang {
+    -webkit-mask-image: radial-gradient(ellipse 8% 10% at 70.5% 46%, #000 55%, transparent 92%);
+    mask-image: radial-gradient(ellipse 8% 10% at 70.5% 46%, #000 55%, transparent 92%);
+    transform-origin: 70.5% 52%;
+    animation: charBobB 2.7s ease-in-out infinite 1.2s;
+  }
+  @keyframes charBobA {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-2.5px) rotate(1.2deg); }
+  }
+  @keyframes charBobB {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-2.2px) rotate(-1.2deg); }
+  }
+  .mood {
+    position: absolute; transform: translate(-50%, -50%);
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(25, 31, 40, 0.12);
+    border-radius: 999px;
+    padding: 2px 7px;
+    font-size: 10px; font-weight: 800; color: #333d4b;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    pointer-events: none; white-space: nowrap;
+    animation: floatMood 2.6s ease-in-out infinite;
+  }
+  .mood:nth-child(even) { animation-delay: 0.9s; }
+  @keyframes floatMood {
+    0%, 100% { transform: translate(-50%, -50%) translateY(0px); }
+    50% { transform: translate(-50%, -50%) translateY(-4px); }
+  }
   .detail-panel {
     margin-top: 12px;
     background: #f9fafb;
@@ -317,6 +370,14 @@
       <source srcset="./genie-office-boss.webp" type="image/webp" />
       <img src="./genie-office-boss.png" alt="지니 비서실 3D 오피스" width="1254" height="1254" />
     </picture>
+    <div class="char-layer char-boss"><picture><source srcset="./genie-office-boss.webp" type="image/webp" /><img src="./genie-office-boss.png" alt="" /></picture></div>
+    <div class="char-layer char-jo"><picture><source srcset="./genie-office-boss.webp" type="image/webp" /><img src="./genie-office-boss.png" alt="" /></picture></div>
+    <div class="char-layer char-ko"><picture><source srcset="./genie-office-boss.webp" type="image/webp" /><img src="./genie-office-boss.png" alt="" /></picture></div>
+    <div class="char-layer char-kang"><picture><source srcset="./genie-office-boss.webp" type="image/webp" /><img src="./genie-office-boss.png" alt="" /></picture></div>
+    <span class="mood" style="left:61%; top:16.5%;">👑 대표님</span>
+    <span class="mood" style="left:29.5%; top:36%;">✈️ 조 담당</span>
+    <span class="mood" style="left:50.5%; top:35%;">🛍️ 고 담당</span>
+    <span class="mood" style="left:70.5%; top:35.5%;">📅 강 담당</span>
     <button class="pin selected" style="left:33%; top:55%;" data-zone="tokyo"><span class="pin-dot"></span>도쿄·마운자로</button>
     <button class="pin" style="left:53%; top:61%;" data-zone="shopping"><span class="pin-dot"></span>쇼핑·적립</button>
     <button class="pin" style="left:72%; top:55%;" data-zone="work"><span class="pin-dot"></span>업무·일정</button>
@@ -537,10 +598,10 @@ if (locked) openLock();
 const ZONES = {
   tokyo: {
     bannerTag: "도쿄 · 12/20~21",
-    bannerTitle: "항공·호텔·진료 세팅 끝, 오늘 11:30 노바호 확인",
-    bannerDesc: "오늘 아침 3번째 펜 투약까지 마쳤어요. 남은 건 클리닉 진료와 수령 준비입니다.",
+    bannerTitle: "항공·호텔·진료 세팅 끝, 노바호 취소 확정 완료",
+    bannerDesc: "오늘 아침 3번째 펜 투약까지 마쳤어요. 내일(12/1) 15:00 노바호 환불 완료를 확인합니다.",
     title: "✈️ 도쿄·마운자로",
-    role: "토끼 담당",
+    role: "조 담당",
     items: [
       { name: "💉 마운자로 12.5mg · 3번째 펜", status: "오늘 08:00", type: "done",
         desc: "기존 박스 4펜 중 3번째 펜 투약 완료(10일 간격 조절). 다음은 4번째 펜입니다." },
@@ -552,8 +613,8 @@ const ZONES = {
         desc: "더블룸 1박, 15:00 체크인·11:00 체크아웃, 현장결제 ¥13,352(12/15 삼성카드 자동 청구). 12/16 23:59까지 무료취소, 체크아웃 후 네이버 6,100P 적립 예정. 호텔은 냉장 의약품 보관을 받지 않습니다." },
       { name: "실크 클리닉 12/11 12:30 온라인 진료", status: "확정", type: "done",
         desc: "구글 미트로 12:30 진료. 12.5mg 4펜 + 15mg 8펜 = 12펜 요청. 진료 때 \"신주쿠원에서 직접 받겠다\"고 전하면 12/20(일) 신주쿠원에서 수령(11:00~20:00). 15분 넘게 늦으면 5,500엔이 붙어요." },
-      { name: "대마도 노바호 취소", status: "오늘 11:30", type: "wait",
-        desc: "108,900원 전액 환불 예상(취소수수료 0%). 오늘 오전 담당자 확인 뒤 알림톡으로 최종 확정 — 11:30에 확인 알림을 걸어 뒀어요. KTX 100,000원은 네이버페이로 영업일 3~5일 안에 들어옵니다." },
+      { name: "대마도 노바호 취소", status: "내일 15:00", type: "wait",
+        desc: "예약 취소 확정 완료! 현재 ② 금액 확정 단계로, 내일(12/1) 오후 3시에 108,900원 환불 완료 알림톡 도착 여부를 확인해 드릴게요. KTX 100,000원은 네이버페이로 영업일 3~5일 안에 들어옵니다." },
       { name: "엔화 · 토스뱅크 외화통장", status: "35,000엔", type: "done",
         desc: "35,000엔 보유, 해외 결제 수수료 무료에 부족분 자동환전 켜 둠. 일본 원화결제(KRW)는 차단 상태예요." },
       { name: "온천 · 도쿄돔 스파 라쿠아", status: "구상중", type: "wait",
@@ -565,7 +626,7 @@ const ZONES = {
     bannerTitle: "청소기 장바구니 대기 · 매일 11시 적립은 자동",
     bannerDesc: "결제만 하면 되는 건 청소기 한 건이에요. 나머지는 알림으로 챙깁니다.",
     title: "🛍️ 쇼핑·적립",
-    role: "곰 담당",
+    role: "고 담당",
     items: [
       { name: "부모님 댁 무선청소기 · 일렉트로룩스 Well Q6", status: "장바구니", type: "wait",
         desc: "WQ61-1OGG 209,000원(다른 색상 199,000원) 네이버 장바구니에 담아 뒀어요. 결제 전에 배송지를 부모님 댁으로 바꾸셔야 합니다." },
@@ -582,7 +643,7 @@ const ZONES = {
     bannerTitle: "이사님 인터뷰·치과, 고대표님 지급일이 오늘",
     bannerDesc: "오후 일정이 몰려 있어요. 15:00 업비트 BLUR 종료도 오늘입니다.",
     title: "💼 업무·일정·루틴",
-    role: "고양이 담당",
+    role: "강 담당",
     items: [
       { name: "오늘(11/30 월)", status: "오늘", type: "wait",
         desc: "이사님 14:00~15:00 이코노뷰 인터뷰(청파, 2시 30분 시작) · 16:00 치과 / 고대표님 노종규 사건 청구금액·전남식 1천만 원 지급일 / 15:00 업비트 BLUR 거래지원 종료(보유 중이면 정리)." },
