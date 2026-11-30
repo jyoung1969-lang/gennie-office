@@ -2,13 +2,13 @@
    - HTML은 네트워크 우선(업데이트가 바로 보이도록), 실패 시 캐시 사용
    - 이미지·아이콘은 캐시 우선
 */
-const CACHE = "genie-office-v2026-11-30";
+const CACHE = "genie-office-v2026-11-30-v2";
 const PRECACHE = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
-  "./genie-office-boss.webp",
-  "./genie-office-boss.png",
+  "./genie-office-boss.webp?v=2",
+  "./genie-office-boss.png?v=2",
   "./icon-192.png",
   "./icon-512.png",
   "./apple-touch-icon.png",
