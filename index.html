@@ -150,18 +150,18 @@
     -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
     color: #fff;
     border: 1.5px solid rgba(255,255,255,0.28);
-    padding: 5px 10px; border-radius: 999px;
-    font-size: 11.5px; font-weight: 700; white-space: nowrap;
+    padding: 3px 8px; border-radius: 999px;
+    font-size: 10px; font-weight: 700; white-space: nowrap;
     cursor: pointer;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.22);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
     transition: transform 0.15s ease, background 0.15s ease;
     font-family: inherit;
   }
   .pin:hover, .pin.selected {
     background: #db2777; border-color: #fff;
-    transform: translate(-50%, -50%) scale(1.07); z-index: 5;
+    transform: translate(-50%, -50%) scale(1.06); z-index: 5;
   }
-  .pin-dot { width: 6px; height: 6px; border-radius: 50%; background: #34d399; flex-shrink: 0; }
+  .pin-dot { width: 5px; height: 5px; border-radius: 50%; background: #34d399; flex-shrink: 0; }
   .motion-on .pin { animation: floatPin 3.2s ease-in-out infinite; }
   .motion-on .pin:nth-child(3n) { animation-delay: 1.1s; }
   @keyframes floatPin {
@@ -374,13 +374,9 @@
     <div class="char-layer char-jo"><picture><source srcset="./genie-office-boss.webp" type="image/webp" /><img src="./genie-office-boss.png" alt="" /></picture></div>
     <div class="char-layer char-ko"><picture><source srcset="./genie-office-boss.webp" type="image/webp" /><img src="./genie-office-boss.png" alt="" /></picture></div>
     <div class="char-layer char-kang"><picture><source srcset="./genie-office-boss.webp" type="image/webp" /><img src="./genie-office-boss.png" alt="" /></picture></div>
-    <span class="mood" style="left:61%; top:16.5%;">👑 대표님</span>
-    <span class="mood" style="left:29.5%; top:36%;">✈️ 조 담당</span>
-    <span class="mood" style="left:50.5%; top:35%;">🛍️ 고 담당</span>
-    <span class="mood" style="left:70.5%; top:35.5%;">📅 강 담당</span>
-    <button class="pin selected" style="left:33%; top:55%;" data-zone="tokyo"><span class="pin-dot"></span>도쿄·마운자로</button>
-    <button class="pin" style="left:53%; top:61%;" data-zone="shopping"><span class="pin-dot"></span>쇼핑·적립</button>
-    <button class="pin" style="left:72%; top:55%;" data-zone="work"><span class="pin-dot"></span>업무·일정</button>
+    <button class="pin selected" style="left:31%; top:60.5%;" data-zone="tokyo"><span class="pin-dot"></span>조 · 도쿄</button>
+    <button class="pin" style="left:51.5%; top:63%;" data-zone="shopping"><span class="pin-dot"></span>고 · 쇼핑</button>
+    <button class="pin" style="left:72%; top:59.5%;" data-zone="work"><span class="pin-dot"></span>강 · 업무</button>
   </div>
 
   <div id="detail" class="detail-panel"></div>
