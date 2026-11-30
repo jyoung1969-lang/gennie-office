@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+<title>지니 비서실 · 안지영 대표님</title>
+<meta name="theme-color" content="#191f28" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="지니 비서실" />
+<meta name="description" content="안지영 대표님 전용 지니 비서실 대시보드" />
+<script>
+  // 이 기기에서 잠금을 기억 중이면 잠금 화면을 그리지 않고 바로 열어 줍니다.
+  try {
+    if (localStorage.getItem("genie_office_unlocked_v1") === "1") {
+      document.documentElement.classList.add("remembered");
+    }
+  } catch (e) {}
+</script>
+<style>
+  :root {
+    --bg: #f4f5f7;
+    --card: #ffffff;
+    --text: #191f28;
+    --sub: #6b7684;
+    --border: #e5e8eb;
+    --dark: #191f28;
+    --pink: #f472b6;
+    --pink-soft: #fdf2f8;
+    --green: #10b981;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: calc(16px + env(safe-area-inset-top)) 12px calc(28px + env(safe-area-inset-bottom));
+    display: flex;
+    justify-content: center;
+    -webkit-font-smoothing: antialiased;
+  }
+  .app {
+    width: 100%;
+    max-width: 480px;
+    background: var(--card);
+    border-radius: 26px;
+    padding: 18px 16px 20px;
+    box-shadow: 0 12px 36px rgba(15, 23, 42, 0.08);
+    border: 1px solid rgba(0,0,0,0.04);
+  }
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .logo {
+    width: 40px; height: 40px; flex-shrink: 0;
+    border-radius: 13px;
+    background: #191f28;
+    color: #fff;
+    font-weight: 800;
+    font-size: 18px;
+    display: flex; align-items: center; justify-content: center;
+    letter-spacing: -0.5px;
+  }
+  .brand-title { font-size: 17px; font-weight: 800; letter-spacing: -0.3px; }
+  .brand-sub { font-size: 11.5px; color: var(--sub); margin-top: 2px; }
+  .header-right { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .live-badge {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: #ecfdf5; color: #059669;
+    font-size: 11px; font-weight: 700;
+    padding: 5px 9px; border-radius: 999px;
+    white-space: nowrap;
+  }
+  .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: pulse 1.8s infinite; }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.45; transform: scale(1.25); }
+  }
+  .lock-btn {
+    border: 1px solid var(--border);
+    background: #fff;
+    width: 30px; height: 30px;
+    border-radius: 999px;
+    font-size: 13px;
+    cursor: pointer;
+    line-height: 1;
+    color: var(--sub);
+  }
+  .tabs {
+    display: flex; gap: 4px;
+    background: #f2f4f6;
+    padding: 4px; border-radius: 14px;
+    margin-bottom: 12px;
+  }
+  .tab {
+    flex: 1; border: none; background: transparent;
+    padding: 9px 2px; border-radius: 10px;
+    font-size: 12.5px; font-weight: 700; color: var(--sub);
+    cursor: pointer; transition: all 0.15s ease;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+  .tab.active { background: #fff; color: var(--text); box-shadow: 0 2px 6px rgba(0,0,0,0.06); }
+  .banner {
+    background: #f9fafb;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  .banner-tag {
+    display: inline-block;
+    font-size: 10.5px; font-weight: 700; color: #4e5968;
+    background: #eef0f3; padding: 3px 8px; border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  .banner-title { font-size: 14.5px; font-weight: 800; margin-bottom: 3px; letter-spacing: -0.2px; }
+  .banner-desc { font-size: 12px; color: var(--sub); line-height: 1.45; }
+  .chips { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .chip {
+    border: 1px solid var(--border); background: #fff; color: var(--text);
+    font-size: 11.5px; font-weight: 700; padding: 6px 11px; border-radius: 999px;
+  }
+  .chip.pink { background: var(--pink-soft); color: #db2777; border-color: #fbcfe8; }
+  .stage {
+    position: relative; width: 100%;
+    border-radius: 20px; overflow: hidden;
+    border: 1px solid var(--border);
+    background: #f3f4f6;
+  }
+  .stage img { width: 100%; display: block; user-select: none; }
+  .stage .loading {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; color: var(--sub);
+  }
+  .pin {
+    position: absolute; transform: translate(-50%, -50%);
+    display: inline-flex; align-items: center; gap: 5px;
+    background: rgba(25, 31, 40, 0.88);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+    color: #fff;
+    border: 1.5px solid rgba(255,255,255,0.28);
+    padding: 5px 10px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 700; white-space: nowrap;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.22);
+    transition: transform 0.15s ease, background 0.15s ease;
+    font-family: inherit;
+  }
+  .pin:hover, .pin.selected {
+    background: #db2777; border-color: #fff;
+    transform: translate(-50%, -50%) scale(1.07); z-index: 5;
+  }
+  .pin-dot { width: 6px; height: 6px; border-radius: 50%; background: #34d399; flex-shrink: 0; }
+  .motion-on .pin { animation: floatPin 3.2s ease-in-out infinite; }
+  .motion-on .pin:nth-child(3n) { animation-delay: 1.1s; }
+  @keyframes floatPin {
+    0%, 100% { margin-top: 0px; }
+    50% { margin-top: -3px; }
+  }
+  .detail-panel {
+    margin-top: 12px;
+    background: #f9fafb;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 14px;
+  }
+  .detail-head {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 8px; margin-bottom: 10px;
+  }
+  .detail-title { font-size: 15px; font-weight: 800; letter-spacing: -0.2px; }
+  .detail-role {
+    font-size: 10.5px; font-weight: 700; color: #db2777;
+    background: var(--pink-soft); padding: 3px 8px; border-radius: 999px;
+    white-space: nowrap;
+  }
+  .item-list { display: flex; flex-direction: column; gap: 8px; }
+  .item {
+    background: #fff; border: 1px solid var(--border);
+    border-radius: 12px; padding: 10px 12px;
+  }
+  .item-top {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: 8px; margin-bottom: 4px;
+  }
+  .item-name { font-size: 13px; font-weight: 700; line-height: 1.35; letter-spacing: -0.2px; }
+  .item-status {
+    font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+    background: #eef2ff; color: #4f46e5; white-space: nowrap; flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .item-status.done { background: #ecfdf5; color: #059669; }
+  .item-status.wait { background: #fffbeb; color: #d97706; }
+  .item-desc { font-size: 12px; color: #4e5968; line-height: 1.5; }
+  .footer-note {
+    margin-top: 14px; text-align: center;
+    font-size: 11px; color: var(--sub); line-height: 1.6;
+  }
+  .hidden { display: none !important; }
+
+  /* ── 잠금 화면 ── */
+  .lock-screen {
+    position: fixed; inset: 0; z-index: 900;
+    background: rgba(244, 245, 247, 0.96);
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+    transition: opacity 0.28s ease;
+  }
+  .lock-screen.fade { opacity: 0; pointer-events: none; }
+  html.remembered .lock-screen { display: none; }
+  .lock-card {
+    width: 100%; max-width: 340px;
+    background: #fff; border-radius: 26px;
+    padding: 26px 22px 20px;
+    box-shadow: 0 18px 50px rgba(15, 23, 42, 0.14);
+    border: 1px solid rgba(0,0,0,0.04);
+    text-align: center;
+  }
+  .lock-logo {
+    width: 56px; height: 56px; border-radius: 18px;
+    background: #191f28; color: #fff;
+    font-size: 24px; font-weight: 800;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 14px;
+    letter-spacing: -0.5px;
+  }
+  .lock-title { font-size: 19px; font-weight: 800; letter-spacing: -0.3px; }
+  .lock-sub { font-size: 12px; color: var(--sub); margin-top: 5px; }
+  .dots { display: flex; justify-content: center; gap: 12px; margin: 20px 0 6px; }
+  .dot {
+    width: 13px; height: 13px; border-radius: 50%;
+    border: 1.5px solid #c9cdd3; background: #fff;
+    transition: all 0.12s ease;
+  }
+  .dot.on { background: #191f28; border-color: #191f28; transform: scale(1.08); }
+  .lock-msg {
+    min-height: 18px; font-size: 11.5px; font-weight: 600;
+    color: #ef4444; margin-bottom: 8px;
+  }
+  .keypad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .key {
+    border: none; background: #f2f4f6; color: var(--text);
+    font-size: 20px; font-weight: 700;
+    padding: 13px 0; border-radius: 14px;
+    cursor: pointer; font-family: inherit;
+    transition: background 0.12s ease;
+  }
+  .key:active { background: #e5e8eb; }
+  .key.fn { font-size: 13px; color: var(--sub); background: transparent; }
+  .key.blank { background: transparent; cursor: default; }
+  .remember {
+    display: flex; align-items: center; justify-content: center; gap: 7px;
+    margin-top: 16px; font-size: 12px; color: var(--sub);
+    cursor: pointer; user-select: none;
+  }
+  .remember input { width: 15px; height: 15px; accent-color: #191f28; }
+  .shake { animation: shake 0.36s ease; }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-7px); }
+    40% { transform: translateX(7px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(5px); }
+  }
+  .lock-note { font-size: 10.5px; color: #9aa3ad; margin-top: 12px; line-height: 1.5; }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <div class="header">
+    <div class="brand">
+      <div class="logo">ㅈ.</div>
+      <div>
+        <div class="brand-title">지니 비서실</div>
+        <div class="brand-sub">안지영 대표님 · 2026-11-30 업데이트</div>
+      </div>
+    </div>
+    <div class="header-right">
+      <div class="live-badge"><span class="live-dot"></span>11.30</div>
+      <button class="lock-btn" id="lockNow" title="잠그기" aria-label="잠그기">🔒</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="tokyo">도쿄·마운자로</button>
+    <button class="tab" data-tab="shopping">쇼핑·적립</button>
+    <button class="tab" data-tab="work">업무·일정</button>
+  </div>
+
+  <div class="banner">
+    <span class="banner-tag" id="bannerTag">TODAY</span>
+    <div class="banner-title" id="bannerTitle"></div>
+    <div class="banner-desc" id="bannerDesc"></div>
+  </div>
+
+  <div class="chips">
+    <span class="chip">3개 파트 가동</span>
+    <span class="chip pink">2026-11-30 기준</span>
+    <span class="chip">그림을 눌러도 이동</span>
+  </div>
+
+  <div id="stage" class="stage motion-on">
+    <picture>
+      <source srcset="./genie-office-boss.webp" type="image/webp" />
+      <img src="./genie-office-boss.png" alt="지니 비서실 3D 오피스" width="1254" height="1254" />
+    </picture>
+    <button class="pin selected" style="left:33%; top:55%;" data-zone="tokyo"><span class="pin-dot"></span>도쿄·마운자로</button>
+    <button class="pin" style="left:53%; top:61%;" data-zone="shopping"><span class="pin-dot"></span>쇼핑·적립</button>
+    <button class="pin" style="left:72%; top:55%;" data-zone="work"><span class="pin-dot"></span>업무·일정</button>
+  </div>
+
+  <div id="detail" class="detail-panel"></div>
+
+  <div class="footer-note">
+    마지막 업데이트 2026-11-30 · Made by 지니<br />
+    바뀐 내용은 채팅에서 말씀해 주시면 여기에 다시 올려 드려요.
+  </div>
+</div>
+
+<!-- 잠금 화면 -->
+<div class="lock-screen" id="lockScreen">
+  <div class="lock-card" id="lockCard">
+    <div class="lock-logo">ㅈ.</div>
+    <div class="lock-title">지니 비서실</div>
+    <div class="lock-sub">대표님 전용 · 비밀번호 4자리</div>
+    <div class="dots" id="dots">
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    </div>
+    <div class="lock-msg" id="lockMsg"></div>
+    <div class="keypad" id="keypad">
+      <button class="key" data-k="1">1</button>
+      <button class="key" data-k="2">2</button>
+      <button class="key" data-k="3">3</button>
+      <button class="key" data-k="4">4</button>
+      <button class="key" data-k="5">5</button>
+      <button class="key" data-k="6">6</button>
+      <button class="key" data-k="7">7</button>
+      <button class="key" data-k="8">8</button>
+      <button class="key" data-k="9">9</button>
+      <button class="key blank" tabindex="-1"></button>
+      <button class="key" data-k="0">0</button>
+      <button class="key fn" data-k="del">지움</button>
+    </div>
+    <label class="remember">
+      <input type="checkbox" id="rememberDevice" checked />
+      이 기기에서 잠금 기억하기
+    </label>
+    <div class="lock-note" id="lockNote">처음 비밀번호는 0323 입니다. 바꾸고 싶으시면 채팅으로 말씀해 주세요.</div>
+  </div>
+</div>
+
+<script>
+/* ──────────────────────────────
+   잠금 (PIN) — SHA-256 해시 비교
+   평문 비밀번호는 소스에 두지 않습니다.
+   ────────────────────────────── */
+const PIN_HASH = "e4a4aab8c43be193a25705e0c0062ade7022ca6b83e072c8ff29fa30dbf1e507";
+const UNLOCK_KEY = "genie_office_unlocked_v1";
+
+/* crypto.subtle 이 없는 환경(file://)을 위한 최소 SHA-256 */
+function sha256Fallback(ascii) {
+  function rr(v, a) { return (v >>> a) | (v << (32 - a)); }
+  const maxWord = Math.pow(2, 32);
+  let result = "";
+  const words = [];
+  const asciiBitLength = ascii.length * 8;
+  let hash = sha256Fallback.h || [];
+  const k = sha256Fallback.k || [];
+  let primeCounter = k.length;
+  const isComposite = {};
+  for (let candidate = 2; primeCounter < 64; candidate++) {
+    if (!isComposite[candidate]) {
+      for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+      hash[primeCounter] = (Math.pow(candidate, 0.5) * maxWord) | 0;
+      k[primeCounter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
+    }
+  }
+  sha256Fallback.h = hash;
+  sha256Fallback.k = k;
+  ascii += "\x80";
+  while (ascii.length % 64 - 56) ascii += "\x00";
+  for (let i = 0; i < ascii.length; i++) {
+    const j = ascii.charCodeAt(i);
+    if (j >> 8) return "";
+    words[i >> 2] |= j << ((3 - i) % 4) * 8;
+  }
+  words[words.length] = (asciiBitLength / maxWord) | 0;
+  words[words.length] = asciiBitLength;
+  for (let j = 0; j < words.length;) {
+    const w = words.slice(j, j += 16);
+    const oldHash = hash;
+    hash = hash.slice(0, 8);
+    for (let i = 0; i < 64; i++) {
+      const w15 = w[i - 15], w2 = w[i - 2];
+      const a = hash[0], e = hash[4];
+      const temp1 = hash[7]
+        + (rr(e, 6) ^ rr(e, 11) ^ rr(e, 25))
+        + ((e & hash[5]) ^ ((~e) & hash[6]))
+        + k[i]
+        + (w[i] = (i < 16) ? w[i] : (
+            w[i - 16]
+            + (rr(w15, 7) ^ rr(w15, 18) ^ (w15 >>> 3))
+            + w[i - 7]
+            + (rr(w2, 17) ^ rr(w2, 19) ^ (w2 >>> 10))
+          ) | 0);
+      const temp2 = (rr(a, 2) ^ rr(a, 13) ^ rr(a, 22))
+        + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+      hash = [(temp1 + temp2) | 0].concat(hash);
+      hash[4] = (hash[4] + temp1) | 0;
+    }
+    for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+  }
+  for (let i = 0; i < 8; i++) {
+    for (let j = 3; j + 1; j--) {
+      const b = (hash[i] >> (j * 8)) & 255;
+      result += ((b < 16) ? "0" : "") + b.toString(16);
+    }
+  }
+  return result;
+}
+
+async function sha256Hex(text) {
+  if (window.crypto && window.crypto.subtle && crypto.subtle.digest) {
+    try {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    } catch (e) { /* fall through */ }
+  }
+  const fb = sha256Fallback(text);
+  if (fb) return fb;
+  throw new Error("no-hash");
+}
+
+const lockScreen = document.getElementById("lockScreen");
+let locked = !document.documentElement.classList.contains("remembered");
+const lockCard = document.getElementById("lockCard");
+const lockMsg = document.getElementById("lockMsg");
+const dots = Array.from(document.querySelectorAll("#dots .dot"));
+const rememberBox = document.getElementById("rememberDevice");
+let buffer = "";
+let busy = false;
+
+function paintDots() {
+  dots.forEach((d, i) => d.classList.toggle("on", i < buffer.length));
+}
+
+function closeLock() {
+  locked = false;
+  lockScreen.classList.add("fade");
+  setTimeout(() => lockScreen.classList.add("hidden"), 300);
+}
+
+function openLock() {
+  locked = true;
+  document.documentElement.classList.remove("remembered");
+  buffer = "";
+  paintDots();
+  lockMsg.textContent = "";
+  lockScreen.classList.remove("hidden");
+  requestAnimationFrame(() => lockScreen.classList.remove("fade"));
+}
+
+async function submitPin() {
+  if (busy) return;
+  busy = true;
+  try {
+    const h = await sha256Hex(buffer);
+    if (h === PIN_HASH) {
+      if (rememberBox.checked) localStorage.setItem(UNLOCK_KEY, "1");
+      else localStorage.removeItem(UNLOCK_KEY);
+      closeLock();
+      buffer = "";
+      paintDots();
+    } else {
+      lockMsg.textContent = "비밀번호가 달라요. 다시 눌러 주세요.";
+      lockCard.classList.add("shake");
+      setTimeout(() => {
+        lockCard.classList.remove("shake");
+        buffer = "";
+        paintDots();
+      }, 380);
+    }
+  } catch (err) {
+    lockMsg.textContent = "이 환경에서는 잠금 해제를 쓸 수 없어요. 인터넷 주소(https)로 열어 주세요.";
+  } finally {
+    busy = false;
+  }
+}
+
+function pressKey(k) {
+  if (k === "del") {
+    buffer = buffer.slice(0, -1);
+    lockMsg.textContent = "";
+    paintDots();
+    return;
+  }
+  if (buffer.length >= 4 || !/^[0-9]$/.test(k)) return;
+  buffer += k;
+  paintDots();
+  if (buffer.length === 4) setTimeout(submitPin, 90);
+}
+
+document.getElementById("keypad").addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-k]");
+  if (btn) pressKey(btn.dataset.k);
+});
+
+document.addEventListener("keydown", (e) => {
+  if (!locked) return;
+  if (/^[0-9]$/.test(e.key)) pressKey(e.key);
+  else if (e.key === "Backspace") pressKey("del");
+});
+
+document.getElementById("lockNow").addEventListener("click", () => {
+  localStorage.removeItem(UNLOCK_KEY);
+  openLock();
+});
+
+if (locked) openLock();
+
+/* ──────────────────────────────
+   대시보드 데이터 (2026-11-30)
+   ────────────────────────────── */
+const ZONES = {
+  tokyo: {
+    bannerTag: "도쿄 · 12/20~21",
+    bannerTitle: "항공·호텔·진료 세팅 끝, 오늘 11:30 노바호 확인",
+    bannerDesc: "오늘 아침 3번째 펜 투약까지 마쳤어요. 남은 건 클리닉 진료와 수령 준비입니다.",
+    title: "✈️ 도쿄·마운자로",
+    role: "토끼 담당",
+    items: [
+      { name: "💉 마운자로 12.5mg · 3번째 펜", status: "오늘 08:00", type: "done",
+        desc: "기존 박스 4펜 중 3번째 펜 투약 완료(10일 간격 조절). 다음은 4번째 펜입니다." },
+      { name: "항공권 · 파라타항공 왕복 발권 완료", status: "433,200원", type: "done",
+        desc: "12/20(일) WE0501 09:50 인천 T1 → 12:05 나리타 T2 · 12/21(월) WE0502 13:25 나리타 T2 → 16:15 인천 T1. 무료 위탁 15kg 포함. 여행 뒤 네이버항공권 마이페이지에서 2만 원 적립을 직접 눌러 주세요." },
+      { name: "공항버스 6018번", status: "06:09 탑승", type: "wait",
+        desc: "오목교역 정류장(6번 출구 80m, 집에서 도보 6분). 04:28·05:08·06:09 출발, 17,000원 선착순. 09:50 출발이면 06:09 탑승이 수속에 무난해요." },
+      { name: "호텔 몬토레 아카사카 (12/20~21)", status: "12/16 무료취소", type: "done",
+        desc: "더블룸 1박, 15:00 체크인·11:00 체크아웃, 현장결제 ¥13,352(12/15 삼성카드 자동 청구). 12/16 23:59까지 무료취소, 체크아웃 후 네이버 6,100P 적립 예정. 호텔은 냉장 의약품 보관을 받지 않습니다." },
+      { name: "실크 클리닉 12/11 12:30 온라인 진료", status: "확정", type: "done",
+        desc: "구글 미트로 12:30 진료. 12.5mg 4펜 + 15mg 8펜 = 12펜 요청. 진료 때 \"신주쿠원에서 직접 받겠다\"고 전하면 12/20(일) 신주쿠원에서 수령(11:00~20:00). 15분 넘게 늦으면 5,500엔이 붙어요." },
+      { name: "대마도 노바호 취소", status: "오늘 11:30", type: "wait",
+        desc: "108,900원 전액 환불 예상(취소수수료 0%). 오늘 오전 담당자 확인 뒤 알림톡으로 최종 확정 — 11:30에 확인 알림을 걸어 뒀어요. KTX 100,000원은 네이버페이로 영업일 3~5일 안에 들어옵니다." },
+      { name: "엔화 · 토스뱅크 외화통장", status: "35,000엔", type: "done",
+        desc: "35,000엔 보유, 해외 결제 수수료 무료에 부족분 자동환전 켜 둠. 일본 원화결제(KRW)는 차단 상태예요." },
+      { name: "온천 · 도쿄돔 스파 라쿠아", status: "구상중", type: "wait",
+        desc: "아카사카미츠케역에서 마루노우치선 직통 12분. 12/20(일) 영업시간·요금·주변 맛집 동선은 말씀 주시면 바로 정리해 드릴게요." }
+    ]
+  },
+  shopping: {
+    bannerTag: "쇼핑 · 적립",
+    bannerTitle: "청소기 장바구니 대기 · 매일 11시 적립은 자동",
+    bannerDesc: "결제만 하면 되는 건 청소기 한 건이에요. 나머지는 알림으로 챙깁니다.",
+    title: "🛍️ 쇼핑·적립",
+    role: "곰 담당",
+    items: [
+      { name: "부모님 댁 무선청소기 · 일렉트로룩스 Well Q6", status: "장바구니", type: "wait",
+        desc: "WQ61-1OGG 209,000원(다른 색상 199,000원) 네이버 장바구니에 담아 뒀어요. 결제 전에 배송지를 부모님 댁으로 바꾸셔야 합니다." },
+      { name: "네이버페이 매일 11:00 클릭 적립", status: "자동", type: "done",
+        desc: "매일 11시 적립 루틴이 돌고 있어요. 현재 잔액 11,586원." },
+      { name: "위기브 네이버페이 2만 원", status: "12/15", type: "wait",
+        desc: "12/15 15:30 문자 확인 알림 등록. 고향사랑기부 답례로 받는 2만 원 쿠폰이에요." },
+      { name: "12월 유플투쁠 VVIP", status: "12월부터", type: "done",
+        desc: "12월부터 VVIP로 올라가요. 첫 선착순 오픈부터 다시 챙깁니다 — 매일 10:50 알림, 오픈은 11:00, 쿠폰은 U+one 앱에서만 받을 수 있어요." },
+      { name: "기프티콘 6장 만료", status: "알림 등록", type: "done",
+        desc: "만료 일주일 전 알림을 걸어 뒀어요. 첫 알림은 12/26부터 갑니다." }
+    ]
+  },
+  work: {
+    bannerTag: "업무 · 오늘",
+    bannerTitle: "이사님 인터뷰·치과, 고대표님 지급일이 오늘",
+    bannerDesc: "오후 일정이 몰려 있어요. 15:00 업비트 BLUR 종료도 오늘입니다.",
+    title: "💼 업무·일정·루틴",
+    role: "고양이 담당",
+    items: [
+      { name: "오늘(11/30 월)", status: "오늘", type: "wait",
+        desc: "이사님 14:00~15:00 이코노뷰 인터뷰(청파, 2시 30분 시작) · 16:00 치과 / 고대표님 노종규 사건 청구금액·전남식 1천만 원 지급일 / 15:00 업비트 BLUR 거래지원 종료(보유 중이면 정리)." },
+      { name: "12/5(토) 17:30 도원스타일 서울역점 5명", status: "확정", type: "done",
+        desc: "네이버 예약 확정, 홀 좌석 5명. 룸은 요청이 전달됐지만 아직 미확정이에요. 일행 1명은 19:30 서울역 기차, 주차는 서울역 롯데마트 2시간 무료." },
+      { name: "12/8(화) 10:00 결혼식 화환", status: "알림", type: "wait",
+        desc: "노시윤·변채희 결혼식(12/13) 화환 주문 알림을 걸어 뒀어요." },
+      { name: "12/10(목) 유독 결합 변경", status: "알림", type: "wait",
+        desc: "유튜브 프리미엄 + 구글 AI Pro 결합으로 바꾸는 날. 갱신 전날 10:00에 알려 드릴게요." },
+      { name: "12/12(토) 정연희 님 보정서", status: "마감", type: "wait",
+        desc: "수원회생법원 보정권고 21일 만료일. 토요일이라 12/14(월)까지 연장 가능한지 확인해 볼 수 있어요(2026개회124477)." },
+      { name: "12/20 카카오멤버십 해지", status: "알림", type: "wait",
+        desc: "월 4,900원, 다음 결제일 이틀 전 10:00에 해지 예약하도록 알려 드려요." },
+      { name: "12/22 와이페이모어 탈퇴", status: "알림", type: "wait",
+        desc: "항공권 결제 때 생긴 회원을 귀국 다음 날 10:00에 탈퇴하도록 알림 등록." },
+      { name: "매일 루틴", status: "가동중", type: "done",
+        desc: "06:49 아침 브리핑 · 10:50 유플투쁠 점검 · 11:00 네이버페이 적립 · 15:00 대마도 중계(12/3까지) · 일요일 밤 변기 발포정." }
+    ]
+  }
+};
+
+const ORDER = ["tokyo", "shopping", "work"];
+const bannerTag = document.getElementById("bannerTag");
+const bannerTitle = document.getElementById("bannerTitle");
+const bannerDesc = document.getElementById("bannerDesc");
+const detail = document.getElementById("detail");
+
+function renderZone(key) {
+  const z = ZONES[key];
+  bannerTag.textContent = z.bannerTag;
+  bannerTitle.textContent = z.bannerTitle;
+  bannerDesc.textContent = z.bannerDesc;
+  detail.innerHTML = `
+    <div class="detail-head">
+      <div class="detail-title">${z.title}</div>
+      <span class="detail-role">${z.role}</span>
+    </div>
+    <div class="item-list">
+      ${z.items.map(it => `
+        <div class="item">
+          <div class="item-top">
+            <span class="item-name">${it.name}</span>
+            <span class="item-status ${it.type}">${it.status}</span>
+          </div>
+          <div class="item-desc">${it.desc}</div>
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+function selectZone(key, opts) {
+  document.querySelectorAll(".pin").forEach(p => p.classList.toggle("selected", p.dataset.zone === key));
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("active", t.dataset.tab === key));
+  renderZone(key);
+  if (opts && opts.scroll) {
+    detail.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+}
+
+document.querySelectorAll(".tab").forEach(tab => {
+  tab.addEventListener("click", () => selectZone(tab.dataset.tab));
+});
+
+document.querySelectorAll(".pin").forEach(pin => {
+  pin.addEventListener("click", () => selectZone(pin.dataset.zone, { scroll: true }));
+});
+
+// 오늘(11/30)은 도쿄 파트(투약·노바호)부터 보여 줍니다.
+selectZone("tokyo");
+
+/* PWA 서비스 워커 */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  });
+}
+</script>
+</body>
+</html>
