@@ -2,7 +2,7 @@
 
 안지영 대표님 전용 대시보드입니다. GitHub Pages로 배포되어 폰 홈 화면에 앱처럼 추가할 수 있습니다.
 
-- 주소: https://jyoung1969-lang.github.io/genie-office/
+- 주소: https://jyoung1969-lang.github.io/gennie-office/
 - 비밀번호: 채팅으로 안내드린 4자리 (기본 `0323`)
 - 기준일: 2026-11-30
 
