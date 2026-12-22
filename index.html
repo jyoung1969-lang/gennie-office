@@ -348,8 +348,7 @@
   </div>
 
   <div class="tabs">
-    <button class="tab active" data-tab="tokyo">도쿄·마운자로</button>
-    <button class="tab" data-tab="shopping">쇼핑·적립</button>
+    <button class="tab active" data-tab="shopping">쇼핑·적립</button>
     <button class="tab" data-tab="work">업무·일정</button>
   </div>
 
@@ -360,7 +359,7 @@
   </div>
 
   <div class="chips">
-    <span class="chip">3개 파트 가동</span>
+    <span class="chip">2개 파트 가동</span>
     <span class="chip pink">D-5 · 12/28 보정서 마감</span>
     <span class="chip">2026-12-23 (수) 기준</span>
     <span class="chip">그림을 눌러도 이동</span>
@@ -375,8 +374,7 @@
     <div class="char-layer char-jo"><picture><source srcset="./genie-office-boss.webp?v=2" type="image/webp" /><img src="./genie-office-boss.png?v=2" alt="" /></picture></div>
     <div class="char-layer char-ko"><picture><source srcset="./genie-office-boss.webp?v=2" type="image/webp" /><img src="./genie-office-boss.png?v=2" alt="" /></picture></div>
     <div class="char-layer char-kang"><picture><source srcset="./genie-office-boss.webp?v=2" type="image/webp" /><img src="./genie-office-boss.png?v=2" alt="" /></picture></div>
-    <button class="pin selected" style="left:35.5%; top:59%;" data-zone="tokyo"><span class="pin-dot"></span>조 · 도쿄</button>
-    <button class="pin" style="left:53.5%; top:71.5%;" data-zone="shopping"><span class="pin-dot"></span>고 · 쇼핑</button>
+    <button class="pin selected" style="left:53.5%; top:71.5%;" data-zone="shopping"><span class="pin-dot"></span>고 · 쇼핑</button>
     <button class="pin" style="left:66%; top:60.5%;" data-zone="work"><span class="pin-dot"></span>강 · 업무</button>
   </div>
 
@@ -594,23 +592,6 @@ if (locked) openLock();
    공개 저장소이므로 여권번호·카드번호·전화번호·상세주소 등 민감 정보는 생략합니다.
    ────────────────────────────── */
 const ZONES = {
-  tokyo: {
-    bannerTag: "도쿄 · 원정 완료 · 12/21 귀국",
-    bannerTitle: "도쿄 1박 2일 원정 완료 · 마운자로 13펜(UB 12 + 페르티카 1) 수령 완료!",
-    bannerDesc: "12/20~21 도쿄 1박 2일 원정을 마치고 12/21(월) 16:15 인천 T1으로 귀국했어요. UB 12펜 + 페르티카 12.5mg 1펜, 총 13펜을 받아 냉장 보관 중이에요. 다음 점검은 2027-02-25 대마도 클리닉·약가 점검이에요.",
-    title: "✈️ 도쿄·마운자로",
-    role: "조 담당",
-    items: [
-      { name: "도쿄 1박 2일 원정 완료 · 12/21(월) 16:15 인천 T1 도착", status: "원정 완료", type: "done",
-        desc: "12/21 나리타 T2 13:25 WE0502(무료 K열 창가 36K) → 16:15 인천 T1 도착으로 도쿄 일정을 마쳤어요. 두 병원 합산 13펜은 1인 기본면세 한도를 조금 넘어서, 인천 T1 도착 후 자진신고로 처리하시면 되고 원본 서류와 영문 처방증명서를 함께 보여 주시면 돼요." },
-      { name: "마운자로 13펜 수령 완료! · UB 12펜 + 페르티카 12.5mg 1펜", status: "수령 완료", type: "done",
-        desc: "12/20 페르티카 긴자에서 12.5mg 1펜, 야마토 아카사카에서 UB 12펜(10mg 4펜 + 12.5mg 8펜)을 받아 왔어요. 13펜 모두 냉장 보관 중이에요." },
-      { name: "도시락 eSIM 정리 · SIM 1(LGU+) 다시 켜기 확인", status: "확인", type: "wait",
-        desc: "일본에서는 도시락 eSIM 데이터 로밍으로 썼어요. 귀국 후 SIM 1(LGU+)을 다시 켜고 eSIM은 꺼 두었는지 한 번만 확인해 주세요." },
-      { name: "다음 점검 · 2027-02-25 대마도 클리닉·약가 점검", status: "다음 2027-02-25", type: "wait",
-        desc: "다음 마운자로 수령 일정은 2027-02-25 대마도 클리닉·약가 점검이에요. 그때가 되면 클리닉 예약·약가·배편을 다시 확인해 알려 드립니다." }
-    ]
-  },
   shopping: {
     bannerTag: "쇼핑·적립 · 오늘(12/23 수)",
     bannerTitle: "오늘 유플투쁠 오픈 없음 · 카카오멤버십 12/22 해지 완료 · 09:30 쿠쿠 서비스센터 전화",
@@ -672,7 +653,7 @@ const ZONES = {
       { name: "이번 주 주요 일정 · 본인 — 12/29(화) 18:00 영옥·예라 연말모임", status: "이번 주", type: "wait",
         desc: "12/29(화) 18:00~20:00 영옥·예라 연말모임이 있어요." },
       { name: "U+ AI 활용 콘테스트(데일리 플러스) · 응모 완료, 내일(12/24 목) 수상자 발표", status: "발표 12/24", type: "wait",
-        desc: "도쿄 1박 2일 맞춤 여행 비서로 응모를 마쳤어요. 내일(12/24 목) 수상자 발표가 예정돼 있고, 경품은 12/28(월)부터 순차 발송돼요. 유독 구글 AI Pro를 12/29(화)까지 유지해야 하는 조건이에요." },
+        desc: "맞춤 여행 비서로 응모를 마쳤어요. 내일(12/24 목) 수상자 발표가 예정돼 있고, 경품은 12/28(월)부터 순차 발송돼요. 유독 구글 AI Pro를 12/29(화)까지 유지해야 하는 조건이에요." },
       { name: "미래에셋 디지털엑스 해외 납세의무 본인확인서 · 12/31(목)까지 제출", status: "기한 12/31", type: "wait",
         desc: "디지털엑스 앱에 로그인해 본인확인서를 12/31(목)까지 제출해야 하고, 미제출 시 서비스 이용이 제한될 수 있어요. 한국만 납세의무면 TIN은 필요 없습니다." },
       { name: "Perplexity 이용약관 개정 · 2027-01-01(금) 발효", status: "2027-01-01", type: "wait",
@@ -691,7 +672,7 @@ const ZONES = {
   }
 };
 
-const ORDER = ["tokyo", "shopping", "work"];
+const ORDER = ["shopping", "work"];
 const bannerTag = document.getElementById("bannerTag");
 const bannerTitle = document.getElementById("bannerTitle");
 const bannerDesc = document.getElementById("bannerDesc");
@@ -738,8 +719,8 @@ document.querySelectorAll(".pin").forEach(pin => {
   pin.addEventListener("click", () => selectZone(pin.dataset.zone, { scroll: true }));
 });
 
-// 기본 탭은 도쿄·마운자로입니다. 귀국 후 정리 현황이 먼저 보이게 합니다.
-selectZone("tokyo");
+// 기본 탭은 쇼핑·적립입니다.
+selectZone("shopping");
 
 /* PWA 서비스 워커 */
 if ("serviceWorker" in navigator) {

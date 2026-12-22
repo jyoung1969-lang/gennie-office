@@ -10,7 +10,7 @@
 
 | 파일 | 역할 |
 | --- | --- |
-| `index.html` | 대시보드 본체 (3개 파트: 도쿄·마운자로 / 쇼핑·적립 / 업무·일정) |
+| `index.html` | 대시보드 본체 (2개 파트: 쇼핑·적립 / 업무·일정) |
 | `genie-office-boss.png` / `.webp` | 오피스 그림 (webp를 먼저 쓰고 png는 대체용) |
 | `manifest.webmanifest` | 홈 화면 추가(PWA) 설정 |
 | `icon-192.png` · `icon-512.png` · `icon-maskable-512.png` · `apple-touch-icon.png` | 앱 아이콘 |
